@@ -34,7 +34,7 @@
                 "kind": "build",
                 // "isDefault": true
             },
-            "dependsOn": "CMake: Configure",
+            // "dependsOn": "CMake: Configure",
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"
@@ -50,7 +50,7 @@
                 "--config", "Release"
             ],
             "group": "build",
-            "dependsOn": "CMake: Configure",
+            // "dependsOn": "CMake: Configure",
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"

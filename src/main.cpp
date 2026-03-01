@@ -1,9 +1,11 @@
 #include "surfacemeshprocessing.h"
 #include <QtWidgets/QApplication>
+#include "Common/Config.h"
 
 int main(int argc, char *argv[])
 {
 	QApplication app(argc, argv);
+	Config::instance().load();
 
 	SurfaceMeshProcessing mainWin;
 	/*mainWin.setGeometry(100,100,mainWin.sizeHint().width(),mainWin.sizeHint().height());
