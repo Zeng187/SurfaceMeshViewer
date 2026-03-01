@@ -1,0 +1,61 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build",
+                "-G", "Visual Studio 17 2022",
+                "-DEIGEN_PATH=C:/Libraries/eigen-3.4.0",
+                "-DOPENMESH_INCLUDE_PATH=C:/Libraries/OpenMesh 11.0/include",
+                "-DOPENMESH_LIB_PATH=C:/Libraries/OpenMesh 11.0/lib",
+                "-DCMAKE_PREFIX_PATH=C:/Libraries/Qt/5.15.2/msvc2019_64",
+                "-DQt5_DIR=C:/Libraries/Qt/5.15.2/msvc2019_64/lib/cmake/Qt5"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Debug",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--config", "Debug"
+            ],
+            "group": {
+                "kind": "build",
+                // "isDefault": true
+            },
+            "dependsOn": "CMake: Configure",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "CMake: Build Release",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--config", "Release"
+            ],
+            "group": "build",
+            "dependsOn": "CMake: Configure",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
