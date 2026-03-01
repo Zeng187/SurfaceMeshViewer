@@ -59,7 +59,8 @@ set(QRC_SOURCE_FILES src/surfacemeshprocessing.qrc)
 qt5_add_resources(QRC_FILES ${QRC_SOURCE_FILES})
 
 file(GLOB ANN_FILE "src/ANN/*")
-file(GLOB GUI_FILE 
+file(GLOB Common_FILE "src/Common/*")
+file(GLOB GUI_FILE
     "src/MeshViewer/Aux_Transform_Mesh_Dialog.h"
     "src/main.cpp"
     "src/MeshViewer/MainViewerWidget.*"
@@ -70,15 +71,15 @@ file(GLOB GUI_FILE
 file(GLOB MeshViewer_FILE
     "src/MeshViewer/Auxiliary_Function_Mesh.cpp"
     "src/MeshViewer/InteractiveViewerWidget.*"
-    "src/MeshViewer/MeshDefinition.*"
     "src/MeshViewer/MeshViewerWidget.*"
     "src/MeshViewer/OpenglHeaders.h"
     "src/MeshViewer/QGLViewerWidget.*"
 )
 
 # 7. 生成可执行文件
-add_executable(${PROJECT_NAME} 
+add_executable(${PROJECT_NAME}
     ${ANN_FILE}
+    ${Common_FILE}
     ${GUI_FILE}
     ${MeshViewer_FILE}
     ${QRC_FILES}
@@ -105,5 +106,6 @@ endif()
 
 # 9. IDE 源代码分组
 source_group(ANN FILES ${ANN_FILE})
+source_group(Common FILES ${Common_FILE})
 source_group(GUI FILES ${GUI_FILE})
 source_group(MeshViewer FILES ${MeshViewer_FILE})

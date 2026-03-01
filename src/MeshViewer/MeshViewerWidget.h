@@ -6,7 +6,7 @@
 #include <QFileDialog>
 
 #include "QGLViewerWidget.h"
-#include "MeshDefinition.h"
+#include "../Common/MeshDefinition.h"
 
 class MeshViewerWidget : public QGLViewerWidget 
 {

@@ -8,6 +8,7 @@
 //main widget
 #include "InteractiveViewerWidget.h"
 #include "MeshParamDialog.h"
+#include "../Common/Config.h"
 
 class MainViewerWidget : public QDialog
 {
@@ -54,9 +55,9 @@ public slots:
 	{
 		QString fileName = QFileDialog::getOpenFileName(this,
 			tr("Open mesh file"),
-			tr("../models/"),
-			tr("OFF Files (*.off);;"
-			"OBJ Files (*.obj);;"
+			QString::fromStdString(Config::instance().getDataPath()),
+			tr("OBJ Files (*.obj);;"
+			"OFF Files (*.off);;"
 			"PLY Files (*.ply);;"
 			"STL Files (*.stl);;"
 			"All Files (*)"));
@@ -65,13 +66,13 @@ public slots:
 			open_mesh_gui(fileName);
 		}
 	}
-	void save_mesh_query() 
+	void save_mesh_query()
 	{
 		QString fileName = QFileDialog::getSaveFileName(this,
 			tr("Save mesh file"),
-			tr("../models/untitled.off"),
-			tr("OFF Files (*.off);;"
-			"OBJ Files (*.obj);;"
+			QString::fromStdString(Config::instance().getOutputPath() + "/untitled.obj"),
+			tr("OBJ Files (*.obj);;"
+			"OFF Files (*.off);;"
 			"PLY Files (*.ply);;"
 			"STL Files (*.stl);;"
 			"All Files (*)"));
